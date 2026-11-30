@@ -5,6 +5,12 @@ class GpuPowerd < Formula
   sha256 "bd60d3c5a15e7a8fd1d5763041070dfd111399b7b9a31eebbe879bd4d2c6c11c"
   license any_of: ["Apache-2.0", "MIT"]
 
+  bottle do
+    root_url "https://github.com/tpurtell/local-ai-tap/releases/download/bottles-20261130-gpu-powerd-014"
+    sha256 arm64_linux:  "7bdbe79422f6cda7afcd4b59c0c4aa582cb5b386b5dcf3f12079d5d02da4a11b"
+    sha256 x86_64_linux: "0509bd75caca7a3a99e92acb1de9e4912d568bfb29516d70dc80564e324a55d9"
+  end
+
   depends_on "patchelf" => :build
   depends_on "rust" => :build
   depends_on :linux
