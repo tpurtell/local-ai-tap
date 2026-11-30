@@ -683,3 +683,17 @@ host's node.toml passes `sparknestd --check`, and the daemons were
 restarted onto each release: off-grid learners, then the Sparks, raptor
 (leader) last. 0.5.3 fixed a model-list regression of 0.5.2 (snapshots
 named by 64-hex ids), 0.5.4 one of 0.5.3 (stale snapshots split repos).
+
+## gpu-powerd 0.1.4 (2026-11-30)
+
+[Upstream release](https://github.com/tpurtell/gpu-powerd/releases/tag/v0.1.4)
+and [checksummed Linux bottles](https://github.com/tpurtell/local-ai-tap/releases/tag/bottles-20261130-gpu-powerd-014).
+Native builds used tap commit `b0c0de9` on Raptor (AMD64) and Cassowary
+(ARM64). Both passed the ABI check, package tests, linkage checks and a
+reinstall from published bottles. The downloaded assets matched the
+checksums in the bottle manifest. The four-peer fabric check passed.
+
+Raptor's installed service retained its configuration. The live Unix stream
+and WebSocket feed both included the new counters. On each GPU the cap
+integral over four seconds matched the intervening applied limits weighted
+by elapsed time, and the NVML hardware energy meter advanced.
