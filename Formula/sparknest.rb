@@ -5,6 +5,12 @@ class Sparknest < Formula
   sha256 "568f38ba6a9bf0e3916c91b70a1d0a8f1ec9ce4119109366ed3780268cf3d82b"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    root_url "https://github.com/tpurtell/local-ai-tap/releases/download/bottles-20261211-1"
+    sha256 cellar: :any, arm64_linux:  "b20904df8399ab65a6e88b560f36fdc85c0888ca8fcc1aabd91444d940db68b6"
+    sha256 cellar: :any, x86_64_linux: "d63b49dfca357a43701952a5aa4fc4e8ec7af9ffb4a30cb21288f96501d2ad84"
+  end
+
   depends_on "rust" => :build
   depends_on :linux
   depends_on "tpurtell/local-ai/rdma-core"
