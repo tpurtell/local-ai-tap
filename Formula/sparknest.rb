@@ -1,15 +1,9 @@
 class Sparknest < Formula
   desc "RDMA distributed filesystem with explicit placement, built for model caches"
   homepage "https://github.com/tpurtell/sparknest"
-  url "https://github.com/tpurtell/sparknest/releases/download/v0.10.0/sparknest-0.10.0.tar.gz"
-  sha256 "1ede5043ed017f5a80c530a292ddf83d9ca5c073b6b47ade522e5a03c97b4f51"
+  url "https://github.com/tpurtell/sparknest/releases/download/v0.10.2/sparknest-0.10.2.tar.gz"
+  sha256 "adbce6e40fa6b13882c66fb8d91fbf098c6f7a84d15fdfbf74375962adb717c2"
   license any_of: ["MIT", "Apache-2.0"]
-
-  bottle do
-    root_url "https://github.com/tpurtell/local-ai-tap/releases/download/bottles-20261213-1"
-    sha256 cellar: :any, arm64_linux:  "232796d1f378977bbe32db6ed967e0f25d1335e30038c182f231f99c0b47b6e1"
-    sha256 cellar: :any, x86_64_linux: "53472d4ea212493679f173e027ecc489d454b641322519e03ca9f6ebccd087ff"
-  end
 
   depends_on "rust" => :build
   depends_on :linux
