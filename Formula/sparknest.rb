@@ -1,15 +1,9 @@
 class Sparknest < Formula
   desc "RDMA distributed filesystem with explicit placement, built for model caches"
   homepage "https://github.com/tpurtell/sparknest"
-  url "https://github.com/tpurtell/sparknest/releases/download/v0.11.2/sparknest-0.11.2.tar.gz"
-  sha256 "68e872f65fc936c5da0bcd06fa7890407dfe8580c7dd7d937a124e9e1b4ea16d"
+  url "https://github.com/tpurtell/sparknest/releases/download/v0.11.3/sparknest-0.11.3.tar.gz"
+  sha256 "5f40395cad20ddac55c1a06942eb9d7db02701e366f1fa7e714d4ce07360e0ee"
   license any_of: ["MIT", "Apache-2.0"]
-
-  bottle do
-    root_url "https://github.com/tpurtell/local-ai-tap/releases/download/bottles-20261228-1"
-    sha256 cellar: :any, arm64_linux:  "b5026bd9e720f134bcf3cfc38a754f169895bc97840c5fa4395a5fb37e9ba71d"
-    sha256 cellar: :any, x86_64_linux: "ceffe0cb596f2728b1eb4e3e51b72529c6931783bc640adc05e599607cb3f859"
-  end
 
   depends_on "rust" => :build
   depends_on :linux
@@ -45,6 +39,7 @@ class Sparknest < Formula
     <<~EOS
       Mounting needs the system FUSE 3 package (fusermount3), e.g.
         sudo apt install fuse3
+      sparknest-rdma-counters and sparknest-fabric-qos require python3 (e.g. sudo apt install python3).
       For cold-cache benchmarks (`nest drop-caches`), once on each host:
         sparknest-drop-page-cache --install
       To restart the daemon without a password (e.g. from an agent), once on each host:
@@ -61,9 +56,9 @@ class Sparknest < Formula
     assert_match "Usage: sparknest-drop-page-cache", shell_output("#{bin}/sparknest-drop-page-cache --help")
     assert_match "restart sparknestd@", shell_output("#{bin}/sparknest-allow-restart --help")
     assert_path_exists libexec/"sparknest/sparknest-hf-fetch"
-    assert_match "RDMA counters", shell_output("#{bin}/sparknest-rdma-counters --help")
+    assert_match "RDMA counters", shell_output("#{bin}/sparknest-rdma-counters --help") if which("python3")
     assert_match "standby", shell_output("#{bin}/sparknest-add-lan-standby --help")
-    assert_match "fabric class", shell_output("#{bin}/sparknest-fabric-qos --help")
+    assert_match "fabric class", shell_output("#{bin}/sparknest-fabric-qos --help") if which("python3")
 
     # A one-node cluster over TCP without a mount: import, offload to an
     # archive store, snapshot the metadata, then rebuild the tree offline.
